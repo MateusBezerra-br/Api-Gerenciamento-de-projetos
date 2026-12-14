@@ -1,0 +1,13 @@
+@ExoApi_HostAddress = http://localhost:5150
+
+### Listar projetos
+GET {{ExoApi_HostAddress}}/api/Projetos
+Accept: application/json
+
+###
+
+### Buscar projeto por ID
+GET {{ExoApi_HostAddress}}/api/Projetos/1
+Accept: application/json
+
+###
