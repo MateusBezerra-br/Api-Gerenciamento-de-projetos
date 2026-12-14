@@ -8,7 +8,7 @@ using ExoApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Conexão com o banco de dados
+
 var connectionString = builder.Configuration.GetConnectionString("ConexaoBanco")
     ?? throw new InvalidOperationException("Connection string não configurada.");
 
@@ -17,10 +17,14 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped<ProjetoService>();
 
-// Controllers
+
+
+
 builder.Services.AddControllers();
 
-// Swagger
+
+
+
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
@@ -47,10 +51,15 @@ builder.Services.AddSwaggerGen(options =>
         });
 });
 
-// Tratamento de erros
+
+
+
 builder.Services.AddProblemDetails();
 
-// Configuração JWT
+
+
+
+
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("Chave JWT não configurada.");
 
@@ -80,10 +89,16 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
-// Tratamento global de exceções
+
+
+
+
 app.UseExceptionHandler();
 
-// Swagger
+
+
+
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

@@ -99,6 +99,3 @@ A API utiliza JWT para autenticação dos usuários.
 
 As operações de cadastro e atualização exigem autenticação. A exclusão de projetos exige autenticação e a função Admin.
 
-## Autor
-
-Desenvolvido como atividade do curso de Desenvolvedor Backend.

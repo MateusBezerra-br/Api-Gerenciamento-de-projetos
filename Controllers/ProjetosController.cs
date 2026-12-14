@@ -17,7 +17,7 @@ namespace ExoApi.Controllers
             _service = service;
         }
 
-        // GET: api/projetos
+       
         [HttpGet]
         public async Task<IActionResult> Listar()
         {
@@ -26,7 +26,7 @@ namespace ExoApi.Controllers
             return Ok(projetos);
         }
 
-        // GET: api/projetos/5
+        
         [HttpGet("{id}")]
         public async Task<IActionResult> BuscarPorId(int id)
         {
@@ -43,7 +43,7 @@ namespace ExoApi.Controllers
             return Ok(projeto);
         }
 
-        // POST: api/projetos
+       
         [HttpPost]
         [Authorize]
         public async Task<IActionResult> Criar(ProjetoDTO dto)
@@ -64,7 +64,7 @@ namespace ExoApi.Controllers
             );
         }
 
-        // PUT: api/projetos/5
+       
         [HttpPut("{id}")]
         [Authorize]
         public async Task<IActionResult> Atualizar(int id, ProjetoDTO dto)
@@ -89,7 +89,7 @@ namespace ExoApi.Controllers
             return NoContent();
         }
 
-        // DELETE: api/projetos/5
+       
         [HttpDelete("{id}")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Excluir(int id)
